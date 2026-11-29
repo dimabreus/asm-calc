@@ -1,7 +1,7 @@
 load "std::io";
 load "std::string";
-load "std::heap";
 load "std::vector";
+load "std::arena";
 
 using std::io;
 using std::string;
@@ -46,6 +46,19 @@ struct Node {
     *Node right;
 };
 
+dynamic {
+    mut std::arena::Region arena;
+
+    @onbegin
+    void init() {
+        arena = std::arena::_create(4096);
+    }
+
+    @onend
+    void free() {
+        arena.destroy();
+    }
+}
 
 struct Lexer {
     mut u64 current;
@@ -204,7 +217,7 @@ struct Parser {
             TokenType operatorToken = previous().type;
             *Node right = term();
             
-            mut *Node tmp = std::heap::heap_malloc(sizeof(Node)) as! *Node;
+            mut *Node tmp = arena.buf(sizeof(Node)) as! *Node;
 
             tmp.left = node;
             tmp.type = NodeType::BINOP;
@@ -226,7 +239,7 @@ struct Parser {
             TokenType operatorToken = previous().type;
             *Node right = factor();
 
-            mut *Node tmp = std::heap::heap_malloc(sizeof(Node)) as! *Node;
+            mut *Node tmp = arena.buf(sizeof(Node)) as! *Node;
 
             tmp.left = node;
             if (operatorToken == TokenType::STAR)
@@ -249,13 +262,14 @@ struct Parser {
             consume(TokenType::RIGHT_BRACKET);
         } else {
             i64 number = consume(TokenType::NUMBER).literal;
-            node = std::heap::heap_malloc(sizeof(Node)) as! *Node;
+            node = arena.buf(sizeof(Node)) as! *Node;
+
             node.type = NodeType::LITERAL;
             node.literal = number;
         }
 
         while (match(TokenType::FACT)) {
-            mut *Node tmp = std::heap::heap_malloc(sizeof(Node)) as! *Node;
+            mut *Node tmp = arena.buf(sizeof(Node)) as! *Node;
 
             tmp.left = node;
             tmp.type = NodeType::UNARY;

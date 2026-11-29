@@ -9,7 +9,6 @@
 - proper error catching
 
 #### [Quant](https://github.com/quant-lang/quant):
-- arena instead of heap
 - proper error catching
 
 ### Lines Of Code
@@ -34,5 +33,5 @@
 
 #### [Quant](https://github.com/quant-lang/quant):
 ```cpp
-  398 calc.qu
+  412 calc.qu
 ```
