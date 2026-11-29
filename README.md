@@ -5,7 +5,6 @@
 - proper error catching
 
 #### ASM:
-- add factorial
 - proper error catching
 
 #### [Quant](https://github.com/quant-lang/quant):
@@ -20,15 +19,15 @@
 
 #### ASM:
 ```cpp
-  849 total
-  272 src/parser.s
+  901 total
+  289 src/parser.s
   130 src/format.s
-  116 src/lexer.s
+  117 src/lexer.s
   115 src/main.s
-   79 src/interpreter.s
+  110 src/interpreter.s
    67 src/utils.s
    50 src/vector.s
-   20 src/defs.inc
+   23 src/defs.inc
 ```
 
 #### [Quant](https://github.com/quant-lang/quant):

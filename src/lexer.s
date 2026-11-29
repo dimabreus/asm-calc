@@ -69,6 +69,7 @@ lexer:
 	m_cmp   '/', TOKEN_SLASH, 0
 	m_cmp   '(', TOKEN_LEFT_BRACKET, 0
 	m_cmp   ')', TOKEN_RIGHT_BRACKET, 0
+	m_cmp   '!', TOKEN_FACT, 0
 
 	cmp     rax, '0'
 	jl      .unknown_char

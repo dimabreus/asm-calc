@@ -46,17 +46,48 @@ calc:
 	ret
 
 ; input:
+; rdi - num
+; output:
+; rax - result
+factorial:
+	mov     rax, 1
+.loop:
+	cmp     rdi, 1
+	jle     .end
+
+	imul    rax, rdi
+	dec     rdi
+
+	jmp     .loop
+.end:
+	ret
+
+; input:
 ; rdi - node
 ; output:
 ; rax - evaluated value
 interpreter:
 	cmp     byte [rdi], NODE_LITERAL
 	je      .literal
+
+	cmp     byte [rdi], NODE_UNARY
+	je      .unary
+
 	jmp     .binop
 
 .literal:
 	mov     rax, qword [rdi + 2]
 	jmp     .end
+.unary:
+; evaluate left
+	mov     rdi, [rdi + 10]
+	call    interpreter
+
+; evaluate factorial
+	mov     rdi, rax
+	call    factorial
+	jmp     .end
+
 .binop:
 ; evaluate left
 	push    rdi

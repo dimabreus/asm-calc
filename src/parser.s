@@ -145,7 +145,7 @@ factor:
 	mov     byte [rax], NODE_LITERAL
 	mov     qword [rax + 2], rdi
 
-	ret
+	jmp     .fact
 
 .expr:
 	call    expression
@@ -153,6 +153,23 @@ factor:
 	mov     rdi, TOKEN_RIGHT_BRACKET
 	call    consume
 	pop     rax
+
+.fact:
+	push    rax									; rax = address of node
+
+	mov     rdi, TOKEN_FACT
+	call    match
+	cmp     rax, 0
+	pop     rax
+	je      .end
+
+	push    rax
+	call    create_node
+	mov     byte [rax], NODE_UNARY
+	mov     byte [rax + 1], UNARY_FACTORIAL
+	pop     rdi									; rdi = address of node
+	mov     qword [rax + 10], rdi
+.end:
 	ret
 
 ; input
